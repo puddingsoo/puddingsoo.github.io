@@ -90,7 +90,12 @@ function renderCase(p) {
     .map((s, i) => ({ ...s, ...(p.sectionLabels || {})[s.key], no: String(i + 1).padStart(2, '0') }));
   const partOrders = parts.map((pt) => ({ ...pt, order: orderOf(pt.sections) }));
   const hasParts = partOrders.length > 1;
-  const hideAttr = (i) => (hasParts && i > 0 ? ' hidden' : '');
+  // 어디서 들어왔는지: Research 목록에서 오면 ?from=research
+  const fromResearch = new URLSearchParams(location.search).get('from') === 'research';
+  const firstPart = hasParts
+    ? (fromResearch ? 'paper' : p.defaultPart) || partOrders[0].key
+    : 'all';
+  const hideAttr = (i) => (hasParts && partOrders[i].key !== firstPart ? ' hidden' : '');
 
   const sectionHtml = (s) => `
     <section class="cs-section" id="${s.key}">
@@ -104,12 +109,12 @@ function renderCase(p) {
   const tabsHtml = partOrders.map((pt, i) => `<div class="cs-tabs-part" data-part="${pt.key}"${hideAttr(i)}>${pt.order.map((s) => `<a href="#${s.key}">${s.label}</a>`).join('')}</div>`).join('');
   const partSwitch = hasParts ? `
       <div class="cs-parts reveal" role="tablist" aria-label="페이지 나누기">
-        ${partOrders.map((pt, i) => `<button type="button" role="tab" class="cs-part-btn" data-part="${pt.key}" aria-selected="${i === 0}"><b>${pt.label}</b>${pt.desc ? `<span>${pt.desc}</span>` : ''}</button>`).join('')}
+        ${partOrders.map((pt, i) => `<button type="button" role="tab" class="cs-part-btn" data-part="${pt.key}" aria-selected="${pt.key === firstPart}"><b>${pt.label}</b>${pt.desc ? `<span>${pt.desc}</span>` : ''}</button>`).join('')}
       </div>` : '';
 
   // 신한 SOL페이 묶음: Figma 슬라이드처럼 왼쪽 글 + 오른쪽 프로젝트 색 화면
   const split = String(p.group).startsWith('신한');
-  const backLink = WORK.some((g) => g.items.some((i) => i.id === p.id))
+  const backLink = !fromResearch && WORK.some((g) => g.items.some((i) => i.id === p.id))
     ? `<a class="back" href="work.html">${ICON.back} 프로젝트 목록</a>`
     : `<a class="back" href="research.html">${ICON.back} 리서치 목록</a>`;
   const heroText = `
@@ -133,9 +138,7 @@ function renderCase(p) {
   document.getElementById('case').innerHTML = `${splitHero}
     <div class="wrap">
       ${split ? '' : `<div class="cs-hero">
-        ${WORK.some((g) => g.items.some((i) => i.id === p.id))
-          ? `<a class="back" href="work.html">${ICON.back} 프로젝트 목록</a>`
-          : `<a class="back" href="research.html">${ICON.back} 리서치 목록</a>`}
+        ${backLink}
         ${p.groupLabel ? `<p class="cs-group reveal">${p.groupLabel}</p>` : p.group ? `<p class="cs-group reveal">${p.showName ? `${p.groupShort || p.group} - ${p.shortName || p.title}` : p.group}</p>` : ''}
         <h1 class="reveal">${p.headline}</h1>
         <p class="cs-summary reveal">${withTodo(p.summary)}</p>

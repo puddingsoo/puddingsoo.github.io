@@ -551,10 +551,12 @@ const PROJECTS = [
     tags: ['요인·군집 분석', 'ANOVA', '프롬프트 설계', '서비스 기획·개발'],
     sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' } },
     // 페이지 안에서 '서비스 틈'과 '연구 (논문)'을 큰 탭으로 나눠 하나씩 보여줘요
+    // 순서는 연구 → 서비스. 처음 열리는 탭: Research에서 오면(from=research) 연구, 그 외(Work·Home)는 defaultPart
     parts: [
-      { key: 'service', label: '서비스 틈', desc: '연구 결과를 실제 웹서비스로', sections: ['svcConcept', 'svcFlow', 'svcDecision', 'svcLearn'] },
-      { key: 'paper', label: '연구 (논문)', desc: '페르소나 도출·검증 과정', sections: ['background', 'problem', 'research', 'design', 'result'] },
+      { key: 'paper', label: '① 연구 (논문)', desc: '페르소나 도출·검증 과정', sections: ['background', 'problem', 'research', 'design', 'result'] },
+      { key: 'service', label: '② 서비스 틈', desc: '연구 결과를 실제 웹서비스로', sections: ['svcConcept', 'svcFlow', 'svcDecision', 'svcLearn'] },
     ],
+    defaultPart: 'service',
     sections: {
       background: [
         { type: 'text', title: 'AI 정신건강 상담의 효과를 높이기 위한 내담자 맞춤형 페르소나 도출 및 검증', body: 'AI 정신건강 상담의 효과성을 극대화하고자 내담자 맞춤형 페르소나 설계 기준을 정립했습니다. 학술적 검증에 그치지 않고, 실제 AI 챗봇 서비스에 적용 가능한 프롬프트 모델 완성을 목표로 진행했습니다.' },

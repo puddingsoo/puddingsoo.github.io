@@ -155,7 +155,7 @@ function renderPapers() {
   if (!$('papers')) return;
   $('papers').innerHTML = PAPERS.map((p) => {
     const links = [];
-    if (p.caseId) links.push(`<a class="chip solid" href="project.html?id=${p.caseId}">자세히 보기</a>`);
+    if (p.caseId) links.push(`<a class="chip solid" href="project.html?id=${p.caseId}&from=research">자세히 보기</a>`);
     if (p.url) links.push(`<a class="chip" href="${p.url}" target="_blank" rel="noopener">논문 보기 ${ICON.out}</a>`);
     if (p.extra) links.push(`<a class="chip" href="${p.extra.url}" target="_blank" rel="noopener">${p.extra.label} ${ICON.out}</a>`);
     return `
