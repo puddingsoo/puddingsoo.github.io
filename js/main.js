@@ -1,16 +1,86 @@
-/* index.html 렌더링 */
+/* Home · Work · About · Research 페이지 렌더링
+ * 각 페이지에 있는 영역(id)만 찾아서 그려요 */
 
-function renderHero() {
-  document.getElementById('heroLead').innerHTML = PROFILE.heroLead;
-  document.getElementById('heroSub').textContent = PROFILE.heroSub;
+const $ = (id) => document.getElementById(id);
+const arrowIcon = ICON.arrow.replace('<svg', '<svg class="arrow"');
+
+const tagList = (tags) =>
+  tags && tags.length ? `<div class="card-tags">${tags.map((t) => `<span class="tag">#${t}</span>`).join('')}</div>` : '';
+
+/* Home ----------------------------------------------------------------- */
+function renderHome() {
+  if (!$('homeTitle')) return;
+  $('homeTitle').textContent = HOME.title;
+  $('homeLead').innerHTML = HOME.lead;
+  $('homeTags').innerHTML = HOME.tags.map((t) => `<span>${t}</span>`).join('');
+  $('homeMail').href = `mailto:${PROFILE.email}`;
+  $('homeMail').textContent = PROFILE.email;
+
+  $('featured').innerHTML = HOME.featured.map((f, i) => `
+    <a class="index-card reveal" href="${f.link}">
+      <div class="index-media" style="background:${f.color}"><img src="${f.img}" alt="${f.title} 화면" loading="${i ? 'lazy' : 'eager'}"></div>
+      <div class="index-body">
+        <div class="index-meta"><span class="index-no">${String(i + 1).padStart(2, '0')}</span><span class="index-chip">${f.chip}</span></div>
+        <h3>${f.title}</h3>
+        <p>${f.desc}</p>
+        <div class="index-foot"><span>${f.period}</span><span class="index-go">자세히 보기 ${arrowIcon}</span></div>
+      </div>
+    </a>`).join('');
 }
 
-function renderAbout() {
-  document.getElementById('aboutLead').innerHTML = PROFILE.aboutTitle;
-  document.getElementById('aboutTags').innerHTML = PROFILE.aboutTags.map((t) => `<span class="tag">#${t}</span>`).join('');
-  document.getElementById('aboutBody').textContent = PROFILE.aboutBody;
+/* Work ----------------------------------------------------------------- */
+function mockMedia(mock, alt) {
+  const img = `<img src="${mock.src}" alt="${alt}" loading="lazy">`;
+  if (mock.type === 'browser') {
+    return `<div class="device browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="screen">${img}</div></div>`;
+  }
+  return `<div class="device phone"><div class="screen">${img}</div></div>`;
+}
 
-  document.getElementById('principles').innerHTML = PROFILE.principles
+function workCard(it) {
+  const p = PROJECTS.find((x) => x.id === it.id);
+  if (!p) return '';
+  const color = it.color || p.coverBg || 'var(--bg-soft)';
+  const media = it.img
+    ? `<img src="${it.img}" alt="${p.title} 화면" loading="lazy">`
+    : it.mock
+      ? mockMedia(it.mock, `${p.title} 화면`)
+      : `<img class="is-contain" src="${p.thumb}" alt="${p.title} 대표 이미지" loading="lazy">`;
+  return `
+    <a class="index-card reveal" href="project.html?id=${p.id}">
+      <div class="index-media${it.mock && !it.img ? ` card-mock mock-${it.mock.type}` : ''}" style="background:${color}">${media}</div>
+      <div class="index-body">
+        <div class="index-meta"><span class="index-chip">${it.category || p.category}</span></div>
+        <h3>${p.title}</h3>
+        <p>${it.desc || p.summary}</p>
+        ${tagList(it.tags)}
+      </div>
+    </a>`;
+}
+
+function renderWork() {
+  if (!$('workGroups')) return;
+  $('workGroups').innerHTML = WORK.map((g, i) => `
+    <section class="work-group" id="${g.id}">
+      <div class="pgroup-head reveal">
+        <span class="pgroup-no">${String(i + 1).padStart(2, '0')}</span>
+        <div>
+          <h2>${g.title}</h2>
+          ${g.sub ? `<p>${g.sub}</p>` : ''}
+        </div>
+      </div>
+      <div class="index-grid">${g.items.map(workCard).join('')}</div>
+    </section>`).join('');
+}
+
+/* About ---------------------------------------------------------------- */
+function renderAbout() {
+  if (!$('aboutLead')) return;
+  $('aboutLead').innerHTML = PROFILE.aboutTitle;
+  $('aboutTags').innerHTML = PROFILE.aboutTags.map((t) => `<span class="tag">#${t}</span>`).join('');
+  $('aboutBody').textContent = PROFILE.aboutBody;
+
+  $('principles').innerHTML = PROFILE.principles
     .map((p) => `<div class="principle reveal"><h3>${p.title}</h3><p>${p.body}</p></div>`)
     .join('');
 
@@ -34,7 +104,7 @@ function renderAbout() {
     { label: 'Education', kinds: ['edu'] },
     { label: 'Activity · License', kinds: ['activity'] },
   ];
-  document.getElementById('timeline').innerHTML = groups
+  $('timeline').innerHTML = groups
     .map((g) => ({ ...g, items: TIMELINE.filter((t) => g.kinds.includes(t.kind)) }))
     .filter((g) => g.items.length)
     .map((g) => `
@@ -46,14 +116,14 @@ function renderAbout() {
           <div class="tl-body">
             <div class="tl-title">${tlTitle(t)}</div>
             <div class="tl-meta">${t.meta}</div>
-            ${t.children && t.children.length ? tlChildren(t.children) : ''}
+            ${t.children ? tlChildren(t.children) : ''}
           </div>
         </li>`).join('')}
       </ol>
     </div>`)
     .join('');
 
-  document.getElementById('skills').innerHTML = SKILLS.map(
+  $('skills').innerHTML = SKILLS.map(
     (s) => `
     <div class="skill reveal">
       <h4>${s.area}</h4>
@@ -65,87 +135,10 @@ function renderAbout() {
   ).join('');
 }
 
-const arrowIcon = ICON.arrow.replace('<svg', '<svg class="arrow"');
-
-/* 대표 프로젝트 카드 — lead: true면 이미지와 글을 나란히 크게 */
-const tagList = (tags) =>
-  tags && tags.length ? `<div class="card-tags">${tags.map((t) => `<span class="tag">#${t}</span>`).join('')}</div>` : '';
-
-/* 기기 목업 — phone: 휴대폰 프레임, browser: 상단 바가 있는 브라우저 창 */
-function mockMedia(mock, alt, loading) {
-  const img = `<img src="${mock.src}" alt="${alt}" loading="${loading}">`;
-  if (mock.type === 'browser') {
-    return `<div class="device browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="screen">${img}</div></div>`;
-  }
-  return `<div class="device phone"><div class="screen">${img}</div></div>`;
-}
-
-function projectCard({ id, desc, tags, mock, category }, lead = false) {
-  const p = PROJECTS.find((x) => x.id === id);
-  if (!p) return '';
-  const loading = lead ? 'eager' : 'lazy';
-  const alt = `${p.title} 화면`;
-  const media = mock
-    ? mockMedia(mock, alt, loading)
-    : p.thumb
-      ? `<img src="${p.thumb}" alt="${p.title} 대표 이미지" loading="${loading}">`
-      : `<div class="ph"><span class="todo">대표 이미지 작성 필요</span></div>`;
-  return `
-    <a class="card${lead ? ' card-lead' : ''} reveal" href="project.html?id=${p.id}">
-      <div class="card-media${mock ? ` card-mock mock-${mock.type}` : ''}">${media}</div>
-      <div class="card-body">
-        <div class="card-meta"><span class="cat">${category || p.category}</span></div>
-        <h3>${p.title} ${arrowIcon}</h3>
-        <p>${desc || p.summary}</p>
-        ${tagList(tags)}
-      </div>
-    </a>`;
-}
-
-/* 추가 프로젝트 한 줄 — 케이스스터디/외부 자료가 있으면 링크, 없으면 텍스트 */
-function moreRow(m) {
-  const internal = m.link && !/^https?:/.test(m.link);
-  const action = m.link ? `자세히 보기 ${arrowIcon}` : '';
-  const inner = `
-    <span class="more-label">${m.label}</span>
-    <span class="more-main">
-      <strong>${m.title}</strong>
-      <span class="more-desc">${m.desc || '<span class="todo">설명 작성 필요</span>'}</span>
-      ${tagList(m.tags)}
-    </span>
-    <span class="more-action">${action}</span>`;
-  if (!m.link) return `<li class="more-row reveal"><div class="more-inner">${inner}</div></li>`;
-  const ext = internal ? '' : ' target="_blank" rel="noopener"';
-  return `<li class="more-row reveal"><a class="more-inner" href="${m.link}"${ext}>${inner}</a></li>`;
-}
-
-function groupHead(g) {
-  return `
-    <div class="pgroup-head reveal">
-      <span class="pgroup-no">${g.no}</span>
-      <div>
-        <h3>${g.title}${g.badge ? ` <span class="pgroup-badge">${g.badge}</span>` : ''}</h3>
-        ${g.sub ? `<p>${g.sub}</p>` : ''}
-      </div>
-    </div>`;
-}
-
-function renderProjects() {
-  const { featured, more } = PROJECT_GROUPS;
-  document.getElementById('projectGroups').innerHTML = `
-    <div class="pgroup">
-      ${groupHead(featured)}
-      ${[featured.lead, ...featured.items].map((it) => projectCard(it, true)).join('')}
-      ${featured.extras ? `<ul class="more-list more-extras">${featured.extras.map(moreRow).join('')}</ul>` : ''}
-    </div>
-    <div class="pgroup">
-      ${groupHead(more)}
-      <ul class="more-list">${more.items.map(moreRow).join('')}</ul>
-    </div>`;
-}
-
+/* Research ------------------------------------------------------------- */
 function renderPapers() {
-  document.getElementById('papers').innerHTML = PAPERS.map((p) => {
+  if (!$('papers')) return;
+  $('papers').innerHTML = PAPERS.map((p) => {
     const links = [];
     if (p.caseId) links.push(`<a class="chip solid" href="project.html?id=${p.caseId}">자세히 보기</a>`);
     if (p.url) links.push(`<a class="chip" href="${p.url}" target="_blank" rel="noopener">논문 보기 ${ICON.out}</a>`);
@@ -162,19 +155,10 @@ function renderPapers() {
   }).join('');
 }
 
-function renderContact() {
-  document.getElementById('closing').textContent = PROFILE.closing;
-  const mail = document.getElementById('mail');
-  mail.href = `mailto:${PROFILE.email}`;
-  document.getElementById('mailText').textContent = PROFILE.email;
-}
-
 document.addEventListener('DOMContentLoaded', () => {
-  renderHero();
+  renderHome();
+  renderWork();
   renderAbout();
-  renderProjects();
   renderPapers();
-  renderContact();
   initReveal();
-  initScrollSpy([...document.querySelectorAll('.nav-links a')]);
 });

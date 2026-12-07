@@ -547,7 +547,7 @@ const PROJECTS = [
       { label: '논문 보기', url: 'https://aodr.org/_PR/view/?aidx=49544&bidx=4446' },
     ],
     thumb: 'assets/img/teum-hero.jpg',
-    coverBg: '#3b2e28',
+    coverBg: '#3d312a',
     tags: ['요인·군집 분석', 'ANOVA', '프롬프트 설계', '서비스 기획·개발'],
     sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' }, service: { label: '서비스 틈', en: 'Side Project' } },
     sections: {
@@ -912,38 +912,45 @@ const PROJECTS = [
 
 ];
 
-/* 메인 Projects 섹션 구성
- * featured: 대표 프로젝트 — lead는 크게, items는 아래 2열 카드 (모두 케이스스터디로 연결)
- *   mock: 카드 이미지를 기기 목업으로 표시 (type: phone | browser). 없으면 프로젝트 thumb 사용
- * more: 추가 프로젝트 — 한 줄 목록. link가 project.html이면 케이스스터디, 그 외는 외부 자료로 열림 */
-const PROJECT_GROUPS = {
-  featured: {
-    no: '01',
+/* Home 첫 화면 + 대표 프로젝트 3개 (Figma 포트폴리오 표지·목차와 같은 구성) */
+const HOME = {
+  title: 'Portfolio by Soojin An',
+  lead: '<strong>사용자 맥락을 깊이 이해</strong>하고, <strong>복잡한 시스템을 명확한 흐름으로 구조화</strong>하는<br>5년 차 서비스 기획자 안수진입니다.',
+  tags: ['B2C 서비스 · 어드민 기획', 'UX 리서치', 'AI 서비스 1인 기획 · 개발'],
+  featured: [
+    { chip: 'App · Web · Admin', title: '신한 SOL페이', desc: 'B2C 신규 서비스 (카드이동 · 대출)<br>B2B 어드민 (데이터바다) 기획', period: '2025.01 – 현재', img: 'assets/img/work-solpay.jpg', color: '#002188', link: 'work.html#solpay' },
+    { chip: 'Paper · Web', title: "AI 상담 서비스 '틈'", desc: '연구에서 출시까지<br>UX 리서치 · 서비스 기획 · 1인 개발', period: '2026.11 · Side Project', img: 'assets/img/work-teum.jpg', color: '#3d312a', link: 'project.html?id=ai-persona' },
+    { chip: 'App · Web', title: '이마트24 APP/WEB', desc: '오픈 이후 운영 · 서비스 안정화<br>운영 프로세스 · 이슈 대응 기준 정립', period: '2022.08 – 2023.05', img: 'assets/img/work-emart.jpg', color: '#141325', link: 'project.html?id=emart24' },
+  ],
+};
+
+/* Work 페이지 구성 — 묶음별 프로젝트 카드
+ * 카드 이미지: img가 있으면 그 이미지, mock이 있으면 기기 목업, 없으면 프로젝트 thumb
+ * 카드 배경색: color가 없으면 프로젝트의 coverBg */
+const WORK = [
+  {
+    id: 'solpay',
     title: '신한 SOL페이 UX/UI 고도화 & 신규 서비스 기획',
-    badge: '대표 프로젝트',
-    sub: '2025.01 – 현재',
-    lead: { id: 'cardmove', category: '신규 서비스 구축', mock: { type: 'phone', src: 'assets/img/mock-cardmove.png' }, desc: '복잡한 6개 정기결제 정책을 하나의 플로우로 통합한 B2C 서비스 기획', tags: ['IA설계', '프로세스통합', '상세화면정의', '예외케이스'] },
+    sub: '2025.01 – 현재 · 기획 PA · 단위 서비스 Lead Planner',
     items: [
-      { id: 'loan', category: '신규 서비스 구축', mock: { type: 'phone', src: 'assets/img/mock-loan.png' }, desc: '대출 신청 전 과정의 상세 정책 수립 및 공통 프로세스 설계', tags: ['여신프로세스', '공통모듈설계', '인증절차개선'] },
-      { id: 'databada', category: '어드민 개선', mock: { type: 'browser', src: 'assets/img/mock-databada.png' }, desc: 'B2B 계약·정산 프로세스 단일화 및 실시간 실적 대시보드 구축', tags: ['어드민설계', '동선단일화', '권한정책'] },
-    ],
-    // 카드 아래 텍스트 목록 (02와 같은 형식, 이미지 없음)
-    extras: [
-      { label: '가이드 구축', title: 'UX Writing 가이드 및 용어 체계 구축', desc: 'UX 라이팅 가이드북 제작 및 금융 용어 표준화 단어장 구축', tags: ['UX라이팅', '용어표준화', '리서치'], link: 'project.html?id=ux-writing' },
-      { label: '서비스 개선', title: '신한 SOL페이 메인 화면 개선', desc: '카드 탐색 구조 재구성 및 소비 패턴 기반 카드 분류', tags: ['카드탐색구조', '구조테스트', '리서치'], link: 'project.html?id=solpay-main' },
+      { id: 'cardmove', category: '신규 서비스 구축', mock: { type: 'phone', src: 'assets/img/mock-cardmove.png' }, desc: '복잡한 6개 정기결제 정책을 하나의 플로우로 통합한 B2C 서비스 기획', tags: ['IA설계', '프로세스통합', '상세화면정의', '예외케이스'] },
+      { id: 'loan', category: '신규 서비스 구축', mock: { type: 'phone', src: 'assets/img/mock-loan.png' }, color: '#002188', desc: '대출 신청 전 과정의 상세 정책 수립 및 공통 프로세스 설계', tags: ['여신프로세스', '공통모듈설계', '인증절차개선'] },
+      { id: 'databada', category: '어드민 개선', mock: { type: 'browser', src: 'assets/img/mock-databada.png' }, color: '#002188', desc: 'B2B 계약·정산 프로세스 단일화 및 실시간 실적 대시보드 구축', tags: ['어드민설계', '동선단일화', '권한정책'] },
+      { id: 'solpay-main', category: '서비스 개선', desc: '카드 탐색 구조 재구성 및 소비 패턴 기반 카드 분류', tags: ['카드탐색구조', '구조테스트', '리서치'] },
+      { id: 'ux-writing', category: '가이드 구축', desc: 'UX 라이팅 가이드북 제작 및 금융 용어 표준화 단어장 구축', tags: ['UX라이팅', '용어표준화', '리서치'] },
     ],
   },
-  more: {
-    no: '02',
+  {
+    id: 'more',
     title: '주요 프로젝트',
     items: [
-      { label: '2026.11 · 사이드 프로젝트', title: "AI 상담 서비스 '틈'", desc: 'KCI·SCOPUS 논문 기반 AI 상담가 페르소나 도출·검증부터 실제 서비스 기획·개발·배포까지', tags: ['UX리서치', '프롬프트설계', '서비스기획·개발'], link: 'project.html?id=ai-persona' },
-      { label: '2023.06 – 2024.12', title: 'LG전자 WEB/오픈마켓 기획전', desc: '자사 이커머스 콘텐츠 및 주요 오픈마켓 기획전 제작·운영', tags: ['이커머스', '기획전운영', '오픈마켓'], link: 'project.html?id=lge' },
-      { label: '2022.08 – 2023.05', title: '이마트24 APP/WEB', desc: '운영 데이터 정립 및 5단계 CS 대응 프로세스 체계화', tags: ['운영프로세스', '이슈대응', 'QA검수', '문서화'], link: 'project.html?id=emart24' },
-      { label: '2022.05 – 2022.08', title: '벨리곰 NFT 프로젝트', desc: 'PFP NFT 상위 기획 및 브랜드 민팅 사이트 구조 설계', tags: ['상위기획', '유틸리티설계', '웹사이트구축'], link: 'project.html?id=bellygom' },
+      { id: 'ai-persona', category: '2026.11 · 사이드 프로젝트', img: 'assets/img/work-teum.jpg', desc: 'KCI·SCOPUS 논문 기반 AI 상담가 페르소나 도출·검증부터 실제 서비스 기획·개발·배포까지', tags: ['UX리서치', '프롬프트설계', '서비스기획·개발'] },
+      { id: 'emart24', category: '2022.08 – 2023.05', img: 'assets/img/work-emart.jpg', desc: '운영 데이터 정립 및 5단계 CS 대응 프로세스 체계화', tags: ['운영프로세스', '이슈대응', 'QA검수', '문서화'] },
+      { id: 'lge', category: '2023.06 – 2024.12', desc: '자사 이커머스 콘텐츠 및 주요 오픈마켓 기획전 제작·운영', tags: ['이커머스', '기획전운영', '오픈마켓'] },
+      { id: 'bellygom', category: '2022.05 – 2022.08', desc: 'PFP NFT 상위 기획 및 브랜드 민팅 사이트 구조 설계', tags: ['상위기획', '유틸리티설계', '웹사이트구축'] },
     ],
   },
-};
+];
 
 const SECTION_ORDER = [
   { key: 'background', no: '01', label: '배경', en: 'Background' },

@@ -98,9 +98,9 @@ function renderCase(p) {
   document.getElementById('case').innerHTML = `
     <div class="wrap">
       <div class="cs-hero">
-        ${p.group === 'Research Paper'
-          ? `<a class="back" href="index.html#research">${ICON.back} 리서치 목록</a>`
-          : `<a class="back" href="index.html#projects">${ICON.back} 프로젝트 목록</a>`}
+        ${WORK.some((g) => g.items.some((i) => i.id === p.id))
+          ? `<a class="back" href="work.html">${ICON.back} 프로젝트 목록</a>`
+          : `<a class="back" href="research.html">${ICON.back} 리서치 목록</a>`}
         ${p.groupLabel ? `<p class="cs-group reveal">${p.groupLabel}</p>` : p.group ? `<p class="cs-group reveal">${p.showName ? `${p.groupShort || p.group} - ${p.shortName || p.title}` : p.group}</p>` : ''}
         <h1 class="reveal">${p.headline}</h1>
         <p class="cs-summary reveal">${withTodo(p.summary)}</p>
@@ -182,7 +182,7 @@ function renderNotFound() {
   document.getElementById('case').innerHTML = `
     <div class="wrap" style="padding:160px 24px">
       <h1 style="font-size:32px">프로젝트를 찾을 수 없어요.</h1>
-      <p style="margin-top:16px;color:var(--text-2)"><a class="em" href="index.html#projects">프로젝트 목록으로 돌아가기 →</a></p>
+      <p style="margin-top:16px;color:var(--text-2)"><a class="em" href="work.html">프로젝트 목록으로 돌아가기 →</a></p>
     </div>`;
 }
 

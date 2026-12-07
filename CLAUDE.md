@@ -14,17 +14,23 @@
 ## 구조
 
 ```
-index.html        메인 (Hero / About / Projects / Research / Contact)
+index.html        Home (다크 표지 + 대표 프로젝트 3개, Figma 표지·목차와 같은 구성)
+work.html         전체 프로젝트 카드 (data.js의 WORK)
+about.html        소개 · 일하는 방식 · 경력 · 스킬
+research.html     논문 목록
 project.html      상세 페이지 (project.html?id=cardmove 등)
-css/style.css     전체 스타일
-js/data.js        모든 텍스트·프로젝트 데이터 ← 내용 수정은 대부분 여기
-js/main.js        메인 렌더링
+css/style.css     전체 스타일 (맨 아래 "Figma 포트폴리오 톤" 블록이 새 디자인)
+js/data.js        모든 텍스트·프로젝트 데이터 ← 내용 수정은 대부분 여기 (HOME, WORK, PROJECTS, PAPERS)
+js/common.js      공통 상단 메뉴(GNB)·하단 연락처 — 모든 페이지에서 JS로 그림
+js/main.js        Home·Work·About·Research 렌더링
 js/project.js     상세 페이지 렌더링 (블록 타입별 HTML)
 assets/img/       이미지
 assets/og-image.png  링크 공유 미리보기 이미지 (프로필 사진이 뜨지 않도록 지정)
 ```
 
-프로젝트 id: cardmove, loan, databada, solpay-main, ux-writing (신한 SOL페이 그룹), emart24, lge, bellygom, ai-persona, midlife-persona, smart-tourism, postpartum (Research Paper).
+디자인 톤: Figma 포트폴리오(파일 dDqnevVnB6irjamsmkfE1b)를 따라요. 다크 `#141414` 표지·메뉴·하단, 프로젝트별 색(SOL페이 `#002188`, 틈 `#3d312a`, 이마트24 `#141325`)은 각 프로젝트의 `coverBg`에 있어요.
+
+프로젝트 id: cardmove, loan, databada, solpay-main, ux-writing (신한 SOL페이 그룹), emart24, lge, bellygom, ai-persona(서비스 '틈' 케이스, Work에도 노출), midlife-persona, smart-tourism, postpartum (Research Paper).
 
 ## 로컬 미리보기
 

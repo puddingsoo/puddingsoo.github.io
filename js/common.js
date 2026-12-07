@@ -16,7 +16,50 @@ function todoBlock(text) {
   return `<div class="todo-block"><b>[작성 필요]</b>${text || ''}</div>`;
 }
 
+/* 모든 페이지 공통: 상단 메뉴(GNB)와 하단 연락처를 그려요
+ * <body data-page="home|work|about|research|project"> 로 현재 메뉴를 표시 */
+const NAV_ITEMS = [
+  { key: 'work', label: 'Work', href: 'work.html' },
+  { key: 'about', label: 'About', href: 'about.html' },
+  { key: 'research', label: 'Research', href: 'research.html' },
+];
+
+function renderChrome() {
+  const page = document.body.dataset.page || '';
+  const header = document.getElementById('nav');
+  if (header) {
+    header.innerHTML = `
+    <div class="wrap">
+      <a class="brand" href="index.html">Soojin An<span>.</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        ${NAV_ITEMS.map((n) => `<a href="${n.href}"${n.key === page ? ' class="active" aria-current="page"' : ''}>${n.label}</a>`).join('')}
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>`;
+  }
+  const footer = document.getElementById('contact');
+  if (footer && typeof PROFILE !== 'undefined') {
+    footer.innerHTML = `
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>함께 더 나은 경험을<br>만들어가고 싶습니다.</h2>
+      <p class="contact-closing">${PROFILE.closing}</p>
+      <a class="contact-mail" href="mailto:${PROFILE.email}">${PROFILE.email}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <div class="footer-bottom">
+        <span>© Soojin An</span>
+        <a href="#top" onclick="window.scrollTo({top:0});return false;">맨 위로 ↑</a>
+      </div>
+    </div>`;
+  }
+}
+
 function initNav() {
+  renderChrome();
   const nav = document.getElementById('nav');
   const toggle = document.getElementById('navToggle');
   if (!nav) return;
