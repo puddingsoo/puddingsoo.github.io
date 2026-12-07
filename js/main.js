@@ -11,10 +11,9 @@ const tagList = (tags) =>
 function renderHome() {
   if (!$('homeTitle')) return;
   $('homeTitle').textContent = HOME.title;
-  $('homeLead').innerHTML = HOME.lead;
+  $('homeLead').innerHTML = PROFILE.heroLead;
+  $('homeSub').textContent = PROFILE.heroSub;
   $('homeTags').innerHTML = HOME.tags.map((t) => `<span>${t}</span>`).join('');
-  $('homeMail').href = `mailto:${PROFILE.email}`;
-  $('homeMail').textContent = PROFILE.email;
 
   $('featured').innerHTML = HOME.featured.map((f, i) => `
     <a class="index-card reveal" href="${f.link}">
