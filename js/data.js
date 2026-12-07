@@ -652,7 +652,14 @@ const PROJECTS = [
       ],
       svcFlow: [
         { type: 'text', title: '6단계 사용자 흐름과 제작 과정', body: '' },
-        { type: 'figure', src: 'assets/img/teum-flow.jpg', width: '100%', caption: '01 서비스 소개 → 02 닉네임 설정 → 03 추천을 위한 질문 → 04 대화 상대 추천 → 05 대화 나누기 → 06 익명 별점·마무리' },
+        { type: 'carousel', bg: '#f6ebdd', items: [
+          { img: 'assets/img/teum-step-1.jpg', label: '서비스 소개' },
+          { img: 'assets/img/teum-step-2.jpg', label: '닉네임 설정' },
+          { img: 'assets/img/teum-step-3.jpg', label: '추천을 위한 질문' },
+          { img: 'assets/img/teum-step-4.jpg', label: '대화 상대 추천' },
+          { img: 'assets/img/teum-step-5.jpg', label: '대화 나누기' },
+          { img: 'assets/img/teum-step-6.jpg', label: '익명 별점·마무리' },
+        ] },
         { type: 'steps', title: 'How I built it — 1인 제작 과정', items: [
           '기획<br>연구 결과를 서비스 요건과 안전 정책으로 정의',
           '설계·브랜딩<br>6단계 화면 흐름 설계와 서비스명·캐릭터·컬러 정의',

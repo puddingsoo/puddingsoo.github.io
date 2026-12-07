@@ -47,6 +47,25 @@ function renderBlock(b) {
     case 'details':
       return `<details class="blk blk-details"><summary>${b.summary}</summary><div class="details-body">${b.blocks.map(renderBlock).join('')}</div></details>`;
 
+    case 'carousel':
+      // 옆으로 넘기며 보는 화면 슬라이드 (스와이프·드래그·화살표)
+      return `<div class="blk blk-carousel"${b.bg ? ` style="--car-bg:${b.bg}"` : ''}>
+        ${b.title ? `<h3>${b.title}</h3>` : ''}
+        <div class="car-frame">
+          <div class="car-track" tabindex="0" aria-label="${b.title || '화면 슬라이드'}">${b.items.map((it, i) => `
+            <figure class="car-slide">
+              <img src="${it.img}" alt="${it.label}" loading="lazy" draggable="false">
+              <figcaption><span>${String(i + 1).padStart(2, '0')}</span>${it.label}</figcaption>
+            </figure>`).join('')}
+          </div>
+        </div>
+        <div class="car-ctrl">
+          <button type="button" class="car-btn" data-dir="-1" aria-label="이전 화면">${ICON.back}</button>
+          <span class="car-count"><b>1</b> / ${b.items.length}</span>
+          <button type="button" class="car-btn" data-dir="1" aria-label="다음 화면">${ICON.arrow}</button>
+        </div>
+      </div>`;
+
     case 'todo':
       return `<div class="blk">${todoBlock(b.text)}</div>`;
 
@@ -180,6 +199,7 @@ function renderCase(p) {
   initReveal();
   initScrollSpy([...document.querySelectorAll('.cs-toc a'), ...document.querySelectorAll('.cs-tabs a')], 160);
   initLightbox();
+  initCarousels();
   // 탭 블록 전환
   document.querySelectorAll('.blk-tabs').forEach((box) => {
     const btns = [...box.querySelectorAll('.tab-btn')];
@@ -209,6 +229,61 @@ function renderCase(p) {
     if (part && part.hidden) showPart(part.dataset.part, false);
     if (target) requestAnimationFrame(() => target.scrollIntoView());
   }
+}
+
+function initCarousels() {
+  // 한 번에 넘기는 장 수: 모바일 1장, PC 2장 (CSS의 장 크기와 같아요)
+  const perPage = () => (matchMedia('(max-width: 760px)').matches ? 1 : 2);
+  document.querySelectorAll('.blk-carousel').forEach((box) => {
+    const track = box.querySelector('.car-track');
+    const n = track.children.length;
+    const count = box.querySelector('.car-count b');
+    const btns = box.querySelectorAll('.car-btn');
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = () => track.clientWidth + gap();
+    const pages = () => Math.ceil(n / perPage());
+    const page = () => Math.min(Math.round(track.scrollLeft / step()), pages() - 1);
+    const update = () => {
+      const per = perPage();
+      const p = page();
+      const first = p * per + 1;
+      const last = Math.min(first + per - 1, n);
+      count.textContent = first === last ? first : `${first}–${last}`;
+      btns[0].disabled = p <= 0;
+      btns[1].disabled = p >= pages() - 1;
+    };
+    const goTo = (p) => {
+      const t = Math.min(Math.max(p, 0), pages() - 1);
+      track.scrollTo({ left: t * step(), behavior: 'smooth' });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => goTo(page() + Number(b.dataset.dir))));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', () => { goTo(page()); update(); });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(page() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(page() - 1); }
+    });
+    // PC: 마우스로 끌어서 넘기기 (조금만 끌어도 한 장씩 넘어가요)
+    let down = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = { x: e.clientX, left: track.scrollLeft, page: page() };
+      track.classList.add('is-drag');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      track.scrollLeft = down.left - (e.clientX - down.x);
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x;
+      const from = down.page;
+      down = null;
+      track.classList.remove('is-drag');
+      goTo(dx < -40 ? from + 1 : dx > 40 ? from - 1 : from);
+    });
+    update();
+  });
 }
 
 function initLightbox() {

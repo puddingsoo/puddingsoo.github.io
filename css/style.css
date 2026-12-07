@@ -727,3 +727,31 @@ html:has(.work-tabs-bar) { scroll-padding-top: calc(var(--nav-h) + 76px); }
   .cs-part-btn b { font-size: 17px; }
   .cs-part-btn span { font-size: 12px; }
 }
+
+/* 옆으로 넘기는 화면 슬라이드 (carousel 블록) */
+.blk-carousel .car-frame { border-radius: 16px; background: var(--car-bg, var(--bg-soft)); padding: 32px 28px; overflow: hidden; }
+/* PC: 한 화면에 2장, 2장씩 넘어가요 */
+.car-track { --per: 2; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: none; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.car-track.is-drag .car-slide { pointer-events: none; }
+.car-slide { flex: 0 0 calc((100% - 28px * (var(--per) - 1)) / var(--per)); margin: 0; scroll-snap-align: start; scroll-snap-stop: always; user-select: none; display: flex; flex-direction: column; align-items: center; }
+.car-slide:nth-child(even) { scroll-snap-align: none; }
+.car-slide img { width: min(100%, 220px); border-radius: 14px; }
+.car-slide figcaption { margin-top: 14px; font-size: 15px; font-weight: 650; color: #5b4a3f; }
+.car-slide figcaption span { margin-right: 8px; color: #d07a3f; font-variant-numeric: tabular-nums; }
+.car-ctrl { margin-top: 16px; display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.car-count { font-size: 14px; color: var(--text-3); font-variant-numeric: tabular-nums; min-width: 60px; text-align: center; }
+.car-count b { color: var(--text); }
+.car-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--text); cursor: pointer; transition: all .15s; }
+.car-btn svg { width: 18px; height: 18px; }
+.car-btn:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: #fff; }
+.car-btn:disabled { opacity: .35; cursor: default; }
+@media (max-width: 760px) {
+  .blk-carousel .car-frame { margin: 0 calc(var(--gutter) * -1); border-radius: 0; padding: 28px var(--gutter); }
+  /* 모바일: 한 장씩 */
+  .car-track { --per: 1; gap: 24px; }
+  .car-slide:nth-child(even) { scroll-snap-align: start; }
+  .car-slide img { width: 72%; }
+  .car-ctrl { justify-content: center; }
+}
