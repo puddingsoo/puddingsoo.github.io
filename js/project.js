@@ -95,9 +95,32 @@ function renderCase(p) {
     </section>`
   ).join('');
 
-  document.getElementById('case').innerHTML = `
-    <div class="wrap">
+  // 신한 SOL페이 묶음: Figma 슬라이드처럼 왼쪽 글 + 오른쪽 프로젝트 색 화면
+  const split = String(p.group).startsWith('신한');
+  const backLink = WORK.some((g) => g.items.some((i) => i.id === p.id))
+    ? `<a class="back" href="work.html">${ICON.back} 프로젝트 목록</a>`
+    : `<a class="back" href="research.html">${ICON.back} 리서치 목록</a>`;
+  const heroText = `
       <div class="cs-hero">
+        ${backLink}
+        ${p.groupLabel ? `<p class="cs-group reveal">${p.groupLabel}</p>` : p.group ? `<p class="cs-group reveal">${p.showName ? `${p.groupShort || p.group} - ${p.shortName || p.title}` : p.group}</p>` : ''}
+        <h1 class="reveal">${p.headline}</h1>
+        <p class="cs-summary reveal">${withTodo(p.summary)}</p>
+        <div class="cs-tags reveal">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>`;
+  const splitVisual = p.cover
+    ? `<div class="device browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="screen"><img src="${p.cover.src}" alt="${p.title} 화면"></div></div>
+       ${p.cover.caption ? `<p class="cs-split-caption">${p.cover.caption}</p>` : ''}`
+    : `<img src="${p.thumb}" alt="${p.title} 대표 이미지">`;
+  const splitHero = split ? `
+    <section class="cs-split" style="--split-bg:${(p.cover && p.cover.bg) || p.coverBg || '#002188'}">
+      <div class="cs-split-text">${heroText}</div>
+      <div class="cs-split-visual reveal">${splitVisual}</div>
+    </section>` : '';
+
+  document.getElementById('case').innerHTML = `${splitHero}
+    <div class="wrap">
+      ${split ? '' : `<div class="cs-hero">
         ${WORK.some((g) => g.items.some((i) => i.id === p.id))
           ? `<a class="back" href="work.html">${ICON.back} 프로젝트 목록</a>`
           : `<a class="back" href="research.html">${ICON.back} 리서치 목록</a>`}
@@ -107,7 +130,7 @@ function renderCase(p) {
         <div class="cs-tags reveal">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
       </div>
 
-      ${cover}
+      ${cover}`}
 
       <dl class="cs-meta reveal">
         <div class="meta-facts">

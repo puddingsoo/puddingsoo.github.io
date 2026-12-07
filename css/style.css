@@ -656,3 +656,28 @@ a.more-inner:hover strong { color: var(--blue); }
   .home-top { padding: 48px 0 88px; background: linear-gradient(to bottom, var(--ink) 0, var(--ink) 520px, #fff 520px); }
   .home-sub { flex-direction: column; align-items: flex-start; }
 }
+
+/* 상세 페이지 첫 화면 — 좌우 분할 (신한 SOL페이 묶음, Figma 슬라이드 구성)
+ * 왼쪽: 제목·요약·태그 / 오른쪽: 프로젝트 색 면 + 대표 화면 */
+.cs-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100vh - var(--nav-h)), 820px); min-height: min(calc(100svh - var(--nav-h)), 820px); }
+.cs-split-text { display: flex; align-items: center; padding: 56px 56px 56px max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); }
+.cs-split-text .cs-hero { padding: 0; }
+.cs-split-text .back { margin-bottom: 40px; }
+.cs-split-text h1 { font-size: clamp(28px, 3vw, 44px); }
+.cs-split-text .cs-summary { font-size: 17px; }
+.cs-split-visual { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 56px 48px; background: var(--split-bg); }
+.cs-split-visual > img { width: auto; max-width: 100%; max-height: min(calc(100vh - var(--nav-h) - 112px), 708px); object-fit: contain; }
+.cs-split-visual .device { position: relative; inset: auto; width: 80%; padding-top: 26px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); }
+.cs-split-visual .screen { max-height: min(calc(100vh - var(--nav-h) - 220px), 560px); overflow: hidden; }
+.cs-split-visual .screen img { width: 100%; }
+.cs-split-caption { font-size: 13px; color: rgba(255, 255, 255, .65); text-align: center; }
+.cs-split + .wrap .cs-meta { margin-top: 0; border-top: 0; }
+@media (max-width: 960px) {
+  .cs-split { grid-template-columns: 1fr; min-height: 0; }
+  .cs-split-text { padding: 48px var(--gutter) 40px; }
+  .cs-split-visual { padding: 40px var(--gutter); }
+  .cs-split-visual > img { max-height: 520px; }
+  .cs-split-visual .device { width: 100%; }
+  .cs-split-visual .screen { max-height: 420px; }
+  .cs-split + .wrap .cs-meta { margin-top: 40px; border-top: 1px solid var(--text); }
+}
