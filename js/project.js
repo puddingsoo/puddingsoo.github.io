@@ -71,6 +71,9 @@ function renderCase(p) {
 
   document.title = `${p.title} · 안수진`;
 
+  // 링크는 link(하나) 또는 links(여러 개) 모두 지원
+  const links = p.links || (p.link ? [p.link] : []);
+
   const coverMock = p.cover && `
     <div class="cs-cover cs-cover-mock card-mock reveal" style="background:${p.cover.bg || 'var(--blue-soft)'}">
       <div class="device browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="screen"><img src="${p.cover.src}" alt="${p.title} 화면"></div></div>
@@ -98,7 +101,7 @@ function renderCase(p) {
         ${p.group === 'Research Paper'
           ? `<a class="back" href="index.html#research">${ICON.back} 리서치 목록</a>`
           : `<a class="back" href="index.html#projects">${ICON.back} 프로젝트 목록</a>`}
-        ${p.group ? `<p class="cs-group reveal">${p.showName ? `${p.groupShort || p.group} - ${p.shortName || p.title}` : p.group}</p>` : ''}
+        ${p.groupLabel ? `<p class="cs-group reveal">${p.groupLabel}</p>` : p.group ? `<p class="cs-group reveal">${p.showName ? `${p.groupShort || p.group} - ${p.shortName || p.title}` : p.group}</p>` : ''}
         <h1 class="reveal">${p.headline}</h1>
         <p class="cs-summary reveal">${withTodo(p.summary)}</p>
         <div class="cs-tags reveal">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
@@ -112,7 +115,7 @@ function renderCase(p) {
           <div><dt>Type</dt><dd>${withTodo(p.type)}</dd></div>
           <div><dt>Role</dt><dd>${withTodo(p.role)}</dd></div>
           <div><dt>Team</dt><dd>${p.team === '' ? '—' : withTodo(p.team)}</dd></div>
-          ${p.link ? `<div><dt>Link</dt><dd><a class="chip" href="${p.link.url}" target="_blank" rel="noopener">${p.link.label} ${ICON.out}</a></dd></div>` : ''}
+          ${links.length ? `<div><dt>Link</dt><dd>${links.map((l) => `<a class="chip" href="${l.url}" target="_blank" rel="noopener">${l.label} ${ICON.out}</a>`).join(' ')}</dd></div>` : ''}
         </div>
         <div class="meta-contrib"><dt>Contribution</dt><dd>${metaList(p.contribution)}</dd></div>
       </dl>

@@ -56,7 +56,7 @@ const SKILLS = [
 ];
 
 const PAPERS = [
-  { date: '2026.06', title: '정신건강 상담을 위한 AI 챗봇 상담가 페르소나 설계 전략 제안', venue: '한국디자인학회 · KCI, SCOPUS', url: 'https://aodr.org/_PR/view/?aidx=49544&bidx=4446', caseId: 'ai-persona' },
+  { date: '2026.06', title: '정신건강 상담을 위한 AI 챗봇 상담가 페르소나 설계 전략 제안', venue: '한국디자인학회 · KCI, SCOPUS', url: 'https://aodr.org/_PR/view/?aidx=49544&bidx=4446', caseId: 'ai-persona', extra: { label: '틈 서비스', url: 'https://teum-eta.vercel.app' } },
   { date: '2025.08', title: '정신건강 상담을 위한 버추얼 휴먼 페르소나 설계 전략 제안', venue: '홍익대학교 석사 학위 논문', url: 'https://drive.google.com/file/d/15yefxVXGZySGUfoo7K1Ny6FZNsFtN68d/view?usp=sharing' },
   { date: '2024.11', title: '중년의 외로움 완화를 위한 버추얼 휴먼 페르소나 설계 전략 제안', venue: '한국디자인학회 · KCI, SCOPUS', url: 'https://aodr.org/_PR/view/?aidx=42744&bidx=3874', caseId: 'midlife-persona' },
   { date: '2024.03', title: '이동적 관광약자의 무장애관광 경험 개선을 위한 스마트관광 서비스디자인 전략 연구', venue: '한국 디자인 문화 학회 · KCI', url: 'https://drive.google.com/file/d/1lIMz-WYZkOZafQ-X5MfMYdLF6Vb8yZv_/view?usp=drive_link', caseId: 'smart-tourism' },
@@ -532,26 +532,38 @@ const PROJECTS = [
   {
     id: 'ai-persona',
     group: 'Research Paper',
-    title: 'AI 챗봇 상담가 페르소나',
-    headline: 'AI 챗봇 상담가 페르소나<br>설계 전략 및 UX 리서치',
-    summary: 'AI 상담가 요인 분석 기반 맞춤형 프롬프트 모델 수립',
-    category: 'UX 리서치 · 논문',
-    period: '2026.06',
-    type: 'Paper · 한국디자인학회 (KCI, SCOPUS)',
-    role: '단독 연구',
-    contribution: ['문제 정의 및 연구·실험 설계 (100%)', '정량·정성 데이터 분석 및 페르소나 도출 (100%)', 'AI 챗봇 프로토타입 구현 및 프롬프트 설계 (100%)'],
+    groupLabel: 'Side Project | KCI·SCOPUS 논문 기반',
+    title: "AI 상담 서비스 '틈'",
+    headline: "AI 상담 서비스 '틈'<br>연구 기반 기획 및 출시",
+    summary: '내담자 맞춤형 AI 상담가 페르소나 도출·검증부터 실제 서비스 구현까지',
+    category: 'UX 리서치 · 논문 · 서비스 기획',
+    period: '2026.11 · 사이드 프로젝트',
+    type: 'Paper → Web Service',
+    role: '리서치 · 기획 · 개발 · 배포 (1인)',
+    contribution: ['문제 정의 및 연구·실험 설계 (100%)', '정량·정성 데이터 분석 (100%)', 'AI 상담가 페르소나별 프롬프트 설계 (100%)', "실서비스 '틈' 기획·개발·배포 (100%)"],
     team: '',
-    link: { label: '논문 보기', url: 'https://aodr.org/_PR/view/?aidx=49544&bidx=4446' },
-    thumb: 'assets/img/ai-hero.jpg',
-    tags: ['심층 인터뷰', '요인·군집 분석', 'ANOVA', '프롬프트 설계'],
-    sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' } },
+    links: [
+      { label: '틈 서비스 바로가기', url: 'https://teum-eta.vercel.app' },
+      { label: '논문 보기', url: 'https://aodr.org/_PR/view/?aidx=49544&bidx=4446' },
+    ],
+    thumb: 'assets/img/teum-hero.jpg',
+    coverBg: '#3b2e28',
+    tags: ['요인·군집 분석', 'ANOVA', '프롬프트 설계', '서비스 기획·개발'],
+    sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' }, service: { label: '서비스 틈', en: 'Side Project' } },
     sections: {
       background: [
         { type: 'text', title: 'AI 정신건강 상담의 효과를 높이기 위한 내담자 맞춤형 페르소나 도출 및 검증', body: 'AI 정신건강 상담의 효과성을 극대화하고자 내담자 맞춤형 페르소나 설계 기준을 정립했습니다. 학술적 검증에 그치지 않고, 실제 AI 챗봇 서비스에 적용 가능한 프롬프트 모델 완성을 목표로 진행했습니다.' },
-        { type: 'figure', src: 'assets/img/ai-process.jpg', caption: '데스크리서치 → 심층인터뷰 → 온라인 설문조사 → AI 상담가 페르소나 도출 (1차 실험) → AI 상담 실험물 개발 → 온라인 설문조사 → 설문조사 데이터 분석 (2차 실험) → 페르소나 설계 전략 도출' },
+        { type: 'steps', title: '내담자 맞춤형 AI 상담가 페르소나 도출·검증부터 실제 서비스 구현까지', items: [
+          '데스크리서치 · 문제 정의<br>AI 상담 서비스 현황 분석',
+          '요인·군집 분석 페르소나 도출 (1차 실험)<br>심층 인터뷰 10명 · 설문 221명 요인·군집 분석',
+          '챗봇 상담 실험 효과 검증 (2차 실험)<br>221명이 3가지 상담가와 직접 상담 후 만족도 설문·분석',
+          '페르소나 설계 전략 도출',
+          '서비스 기획·개발 (사이드 프로젝트)<br>Gemini API 연동 Claude Code 1인 개발',
+          '출시·운영<br>Vercel 배포 · 익명 만족도 수집 구조 설계',
+        ] },
         { type: 'cards', cols: 2, items: [
           { title: 'UX 리서치 전 과정 단독 설계 및 데이터 분석', body: '문제 정의부터 251명 대상의 설문·인터뷰 설계, 통계 분석(ANOVA/군집분석)까지 UX 리서치 전 과정을 주도했습니다.' },
-          { title: 'AI 챗봇 프로토타입 구현 및 프롬프트 설계', body: '도출된 페르소나를 검증하기 위해 Poe 플랫폼 기반 AI 챗봇을 직접 구현하고 상담 스크립트와 프롬프트를 설계했습니다.' },
+          { title: "AI 챗봇 프로토타입 구현 → 실서비스 '틈' 출시", body: "도출된 페르소나를 Poe 기반 AI 챗봇으로 검증한 뒤, 사이드 프로젝트로 실제 웹서비스 '틈'을 기획·개발·배포했습니다." },
         ] },
       ],
       problem: [
@@ -562,6 +574,7 @@ const PROJECTS = [
           { title: 'Impact on User Experience', body: '내담자의 기대나 상태에 부합하지 않는 어투와 답변 방식은 상담 몰입도를 저하시키고 이탈 및 서비스 만족도 감소로 이어집니다.' },
         ] },
         { type: 'list', title: 'Key Challenge', items: ['<strong>사용자 특성별 최적의 AI 페르소나 및 프롬프트 정의</strong><br>AI 상담사의 말투나 성격에 따라 사용자가 느끼는 만족도가 어떻게 다른지 검증', '<strong>맞춤형 AI 상담사 설계 기준 마련</strong><br>나이나 상담 경험처럼 사용자 특성에 맞는 맞춤형 AI 상담사 설계 기준 마련'] },
+        { type: 'text', label: 'Research Question', title: '어떤 AI 상담가 유형이 필요하고, 사용자 특성에 따라 선호하는 상담가 유형은 어떻게 다를까?', body: "<strong>리서치로 상담가 페르소나와 내담자 매칭 기준을 도출하고, 서비스 '틈'에서 사용자가 상담가를 추천받고 선택해 대화하는 경험으로 구현했습니다.</strong>" },
       ],
       research: [
         { type: 'text', topic: true, title: '페르소나 설계를 위한 AI 상담가 핵심 요인 정의', body: '사용자 및 전문가 리서치를 통해 AI 상담가를 구별짓는 5가지 핵심 기획 기준을 정립했습니다.' },
@@ -605,10 +618,11 @@ const PROJECTS = [
       result: [
         { type: 'text', title: '내담자 특성을 고려한 AI 상담가 페르소나 설계 전략', body: '리서치 및 실험 데이터 검증을 바탕으로, <strong>실제 AI 정신건강 상담 서비스에 즉시 적용 가능한 페르소나 전략을 정립</strong>했습니다. 또한 내담자의 특성에 따라 선호도가 달랐으며, <strong>내담자의 연령과 상담 경험을 고려한 맞춤형 페르소나 설계가 필요함</strong>을 확인했습니다.' },
         { type: 'cards', cols: 3, items: [
-          { title: '감정중심 공감형 상담가', body: '공감적 경청과 피드백 · 인간다운 대화', points: [['선호 집단(내담자 특성)', '30대 (20대는 선호도가 낮음), 중간 경험자(10회 이상 30회 미만)']] },
-          { title: '해결중심 객관형 상담가', body: '중립적인 상담 태도 · 인간다운 대화 · 상담가의 자기개방', points: [['선호 집단(내담자 특성)', '30대, 중간 경험자(10회 이상 30회 미만), 초기 경험자(10회 미만)']] },
-          { title: '정보중심 분석형 상담가', body: '데이터 기반 정보 분석 · 중립적인 상담 태도', points: [['선호 집단(내담자 특성)', '40대, 숙련된 경험자(30회 이상)']] },
+          { title: '감정중심 공감형 상담가', body: '공감적 경청과 피드백 · 인간다운 대화', points: [['선호 집단(내담자 특성)', '30대 (20대는 선호도가 낮음), 중간 경험자(10회 이상 30회 미만)'], ['서비스 틈', "→ 틈의 '온기'"]] },
+          { title: '해결중심 객관형 상담가', body: '중립적인 상담 태도 · 인간다운 대화 · 상담가의 자기개방', points: [['선호 집단(내담자 특성)', '30대, 중간 경험자(10회 이상 30회 미만), 초기 경험자(10회 미만)'], ['서비스 틈', "→ 틈의 '고요'"]] },
+          { title: '정보중심 분석형 상담가', body: '데이터 기반 정보 분석 · 중립적인 상담 태도', points: [['선호 집단(내담자 특성)', '40대, 숙련된 경험자(30회 이상)'], ['서비스 틈', "→ 틈의 '선명'"]] },
         ] },
+        { type: 'text', body: "연구에서 확인한 사용자 특성별 상담가 선호 경향을 <strong>서비스 '틈'의 추천 정보에 반영</strong>했습니다. 사용자와 유사한 특성을 가진 참여자들이 선호한 상담가 유형을 확인하고, 대화 상대를 선택할 때 참고할 수 있도록 구성했습니다." },
         { type: 'figure', src: 'assets/img/ai-strategy-1.jpg', caption: 'AI 상담가 요인 · 버추얼 휴먼 상담가 페르소나 (*상담만족도 영향력)' },
         { type: 'figure', src: 'assets/img/ai-strategy-2.jpg', caption: '페르소나별 상담 스크립트 · AI 상담가 페르소나 설계 전략' },
         { type: 'text', body: '<strong>AI 상담가 페르소나는 고정된 유형이 아닌, 내담자 특성에 따라 전략적으로 설계되어야 할 선택지입니다. 이는 향후 AI 상담 서비스 설계의 기준이 될 수 있습니다.</strong>' },
@@ -619,6 +633,30 @@ const PROJECTS = [
             { img: 'assets/img/ai-appx-rq45.jpg', title: 'RQ2 · RQ3 검증 결과<br>페르소나 유형 · 내담자 특성 (ANOVA)', body: '해결중심 객관형(P2) 만족도가 감정중심 공감형(P1)보다 유의미하게 높음<br>연령·상담 횟수에 따라 선호 페르소나 차이' },
           ] },
         ] },
+      ],
+      service: [
+        { type: 'text', topic: true, title: '상담이 부담스러울 때,<br>나에게 맞는 대화 상대와 시작하는 마음 정리', body: '' },
+        { type: 'cards', layout: 'stack', items: [
+          { title: "01 포지셔닝 — 전문 상담이 아닌 '마음 정리 대화'", body: '전문적인 진단이나 해결책을 제공하는 상담 서비스가 아닌, 부담 없이 자신의 생각과 감정을 이야기할 수 있는 대화 경험을 제공합니다.' },
+          { title: '02 핵심 경험 — 질문 3개로 나에게 맞는 대화 상대 추천', body: '세 가지 질문으로 현재 원하는 대화 방식과 사용자 특성을 파악하고, 연구 결과를 참고해 적합한 대화 상대를 추천합니다.' },
+          { title: '03 연구 → 서비스 — 연구 결과의 서비스 적용', body: '논문에서 도출한 세 가지 상담가 페르소나를 <strong>온기·고요·선명</strong>이라는 대화 캐릭터로 재구성하고, 각 유형의 말투와 대화 방식을 프롬프트에 반영했습니다.' },
+        ] },
+        { type: 'figure', src: 'assets/img/teum-characters.png', caption: '세 명의 대화 상대 — 온기(감정중심 공감형) · 고요(해결중심 객관형) · 선명(정보중심 분석형)' },
+        { type: 'text', topic: true, title: '6단계 사용자 흐름과 제작 과정', body: '' },
+        { type: 'figure', src: 'assets/img/teum-flow.jpg', width: '100%', caption: '01 서비스 소개 → 02 닉네임 설정 → 03 추천을 위한 질문 → 04 대화 상대 추천 → 05 대화 나누기 → 06 익명 별점·마무리' },
+        { type: 'steps', title: 'How I built it — 1인 제작 과정', items: [
+          '기획<br>연구 결과를 서비스 요건과 안전 정책으로 정의',
+          '설계·브랜딩<br>6단계 화면 흐름 설계와 서비스명·캐릭터·컬러 정의',
+          '개발<br>Claude Code로 구현, 논문 프롬프트를 Gemini API에 적용',
+          '출시·운영<br>Vercel 배포, 방문 분석과 익명 별점 수집 구조 마련',
+        ] },
+        { type: 'text', topic: true, title: '연구를 실제 사용자 경험으로 옮기며 내린 3가지 결정', body: '' },
+        { type: 'cards', cols: 3, ratio: 'auto', items: [
+          { img: 'assets/img/teum-decision-1.png', title: '01 원하는 대화 + 데이터 추천, 함께 제시', body: '원하는 대화를 먼저 묻고, 비슷한 사용자의 만족도 데이터로 고른 상대를 함께 보여줍니다.' },
+          { img: 'assets/img/teum-decision-2.png', title: '02 정신건강 서비스의 안전장치', body: '보건복지부 가이드라인 기준으로 AI 고지, 위기 시 상담전화 우선 안내, 진단 금지' },
+          { img: 'assets/img/teum-decision-3.png', title: '03 개인정보 대신 검증 데이터만', body: '대화는 저장하지 않고, 익명 별점과 연령대만 모아 연구 결과를 다시 확인합니다.' },
+        ] },
+        { type: 'text', label: 'Learnings | 회고', body: '무료 API를 직접 연동하는 과정에서 설정 오류로 대화가 중단되고, 호출 한도로 대화가 끊기는 문제를 경험했습니다. 이를 통해 서비스 구현 시 기능과 사용자 경험뿐 아니라 API 사용량, 비용, 안정성 등 운영 환경까지 함께 고려해야 한다는 점을 배웠습니다.<br><strong>→ 이후에는 기술적 제약과 운영 조건을 초기 기획 단계부터 고려해 현실적인 서비스 구조를 설계하고자 합니다.</strong>' },
       ],
     },
   },
@@ -899,6 +937,7 @@ const PROJECT_GROUPS = {
     no: '02',
     title: '주요 프로젝트',
     items: [
+      { label: '2026.11 · 사이드 프로젝트', title: "AI 상담 서비스 '틈'", desc: 'KCI·SCOPUS 논문 기반 AI 상담가 페르소나 도출·검증부터 실제 서비스 기획·개발·배포까지', tags: ['UX리서치', '프롬프트설계', '서비스기획·개발'], link: 'project.html?id=ai-persona' },
       { label: '2023.06 – 2024.12', title: 'LG전자 WEB/오픈마켓 기획전', desc: '자사 이커머스 콘텐츠 및 주요 오픈마켓 기획전 제작·운영', tags: ['이커머스', '기획전운영', '오픈마켓'], link: 'project.html?id=lge' },
       { label: '2022.08 – 2023.05', title: '이마트24 APP/WEB', desc: '운영 데이터 정립 및 5단계 CS 대응 프로세스 체계화', tags: ['운영프로세스', '이슈대응', 'QA검수', '문서화'], link: 'project.html?id=emart24' },
       { label: '2022.05 – 2022.08', title: '벨리곰 NFT 프로젝트', desc: 'PFP NFT 상위 기획 및 브랜드 민팅 사이트 구조 설계', tags: ['상위기획', '유틸리티설계', '웹사이트구축'], link: 'project.html?id=bellygom' },
@@ -912,4 +951,5 @@ const SECTION_ORDER = [
   { key: 'research', no: '03', label: '리서치', en: 'Research' },
   { key: 'design', no: '04', label: '화면설계', en: 'Design' },
   { key: 'result', no: '05', label: '결과', en: 'Result' },
+  { key: 'service', no: '06', label: '서비스', en: 'Service' },
 ];
