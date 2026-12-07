@@ -83,17 +83,29 @@ function renderCase(p) {
     || (p.thumb ? `<div class="cs-cover cs-cover-img${String(p.group).startsWith('신한') ? ' is-inset' : ''} reveal" style="${p.coverBg ? `--cover-bg:${p.coverBg}` : `--cover-src:url('${new URL(p.thumb, document.baseURI).href}')`}"><img src="${p.thumb}" alt="${p.title} 대표 이미지"></div>` : '');
 
   // 데이터에 없는 섹션은 건너뛰고, 번호는 보이는 순서대로 다시 매김
-  const order = SECTION_ORDER.filter((s) => p.sections[s.key]).map((s, i) => ({ ...s, ...(p.sectionLabels || {})[s.key], no: String(i + 1).padStart(2, '0') }));
+  // parts가 있으면(틈) 큰 탭으로 나눠 한 부분씩 보여주고, 번호도 부분마다 01부터
+  const parts = p.parts || [{ key: 'all', sections: SECTION_ORDER.map((s) => s.key) }];
+  const orderOf = (keys) => SECTION_ORDER
+    .filter((s) => keys.includes(s.key) && p.sections[s.key])
+    .map((s, i) => ({ ...s, ...(p.sectionLabels || {})[s.key], no: String(i + 1).padStart(2, '0') }));
+  const partOrders = parts.map((pt) => ({ ...pt, order: orderOf(pt.sections) }));
+  const hasParts = partOrders.length > 1;
+  const hideAttr = (i) => (hasParts && i > 0 ? ' hidden' : '');
 
-  const sections = order.map(
-    (s) => `
+  const sectionHtml = (s) => `
     <section class="cs-section" id="${s.key}">
       <div class="cs-section-head reveal">
         <span class="no">${s.no}</span><h2>${s.label}</h2><span class="en">${s.en}</span>
       </div>
       ${p.sections[s.key].map(renderBlock).join('')}
-    </section>`
-  ).join('');
+    </section>`;
+  const sections = partOrders.map((pt, i) => `<div class="cs-part" data-part="${pt.key}"${hideAttr(i)}>${pt.order.map(sectionHtml).join('')}</div>`).join('');
+  const tocHtml = partOrders.map((pt, i) => `<ol data-part="${pt.key}"${hideAttr(i)}>${pt.order.map((s) => `<li><a href="#${s.key}"><span>${s.no}</span>${s.label}</a></li>`).join('')}</ol>`).join('');
+  const tabsHtml = partOrders.map((pt, i) => `<div class="cs-tabs-part" data-part="${pt.key}"${hideAttr(i)}>${pt.order.map((s) => `<a href="#${s.key}">${s.label}</a>`).join('')}</div>`).join('');
+  const partSwitch = hasParts ? `
+      <div class="cs-parts reveal" role="tablist" aria-label="페이지 나누기">
+        ${partOrders.map((pt, i) => `<button type="button" role="tab" class="cs-part-btn" data-part="${pt.key}" aria-selected="${i === 0}"><b>${pt.label}</b>${pt.desc ? `<span>${pt.desc}</span>` : ''}</button>`).join('')}
+      </div>` : '';
 
   // 신한 SOL페이 묶음: Figma 슬라이드처럼 왼쪽 글 + 오른쪽 프로젝트 색 화면
   const split = String(p.group).startsWith('신한');
@@ -143,13 +155,13 @@ function renderCase(p) {
         <div class="meta-contrib"><dt>Contribution</dt><dd>${metaList(p.contribution)}</dd></div>
       </dl>
 
-      <nav class="cs-tabs" aria-label="케이스스터디 목차">
-        ${order.map((s) => `<a href="#${s.key}">${s.label}</a>`).join('')}
-      </nav>
+      ${partSwitch}
+
+      <nav class="cs-tabs" aria-label="케이스스터디 목차">${tabsHtml}</nav>
 
       <div class="cs-layout">
         <aside class="cs-toc" aria-label="케이스스터디 목차">
-          <ol>${order.map((s) => `<li><a href="#${s.key}"><span>${s.no}</span>${s.label}</a></li>`).join('')}</ol>
+          ${tocHtml}
         </aside>
         <article>${sections}</article>
       </div>
@@ -175,9 +187,23 @@ function renderCase(p) {
     }));
   });
 
-  // 해시(#research 등)로 들어온 경우 렌더 후 해당 섹션으로 이동
+  // 큰 탭(서비스/연구) 전환: 해당 부분의 본문·목차만 보여줘요
+  const showPart = (key, scroll) => {
+    document.querySelectorAll('[data-part]').forEach((el) => {
+      if (el.classList.contains('cs-part-btn')) el.setAttribute('aria-selected', String(el.dataset.part === key));
+      else el.hidden = el.dataset.part !== key;
+    });
+    initReveal();
+    if (scroll) document.querySelector('.cs-parts').scrollIntoView({ behavior: 'smooth' });
+    window.dispatchEvent(new Event('scroll'));
+  };
+  document.querySelectorAll('.cs-part-btn').forEach((b) => b.addEventListener('click', () => showPart(b.dataset.part, true)));
+
+  // 해시(#research 등)로 들어온 경우 렌더 후 해당 섹션으로 이동 (다른 부분에 있으면 그 부분을 먼저 열어요)
   if (location.hash) {
     const target = document.getElementById(location.hash.slice(1));
+    const part = target && target.closest('.cs-part');
+    if (part && part.hidden) showPart(part.dataset.part, false);
     if (target) requestAnimationFrame(() => target.scrollIntoView());
   }
 }

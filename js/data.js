@@ -549,7 +549,12 @@ const PROJECTS = [
     thumb: 'assets/img/teum-hero.jpg',
     coverBg: '#3d312a',
     tags: ['요인·군집 분석', 'ANOVA', '프롬프트 설계', '서비스 기획·개발'],
-    sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' }, service: { label: '서비스 틈', en: 'Side Project' } },
+    sectionLabels: { research: { label: '1차 실험', en: 'UX Research' }, design: { label: '2차 실험', en: 'UX Research' }, result: { label: '설계 전략', en: 'Design Implication' } },
+    // 페이지 안에서 '서비스 틈'과 '연구 (논문)'을 큰 탭으로 나눠 하나씩 보여줘요
+    parts: [
+      { key: 'service', label: '서비스 틈', desc: '연구 결과를 실제 웹서비스로', sections: ['svcConcept', 'svcFlow', 'svcDecision', 'svcLearn'] },
+      { key: 'paper', label: '연구 (논문)', desc: '페르소나 도출·검증 과정', sections: ['background', 'problem', 'research', 'design', 'result'] },
+    ],
     sections: {
       background: [
         { type: 'text', title: 'AI 정신건강 상담의 효과를 높이기 위한 내담자 맞춤형 페르소나 도출 및 검증', body: 'AI 정신건강 상담의 효과성을 극대화하고자 내담자 맞춤형 페르소나 설계 기준을 정립했습니다. 학술적 검증에 그치지 않고, 실제 AI 챗봇 서비스에 적용 가능한 프롬프트 모델 완성을 목표로 진행했습니다.' },
@@ -634,15 +639,17 @@ const PROJECTS = [
           ] },
         ] },
       ],
-      service: [
-        { type: 'text', topic: true, title: '상담이 부담스러울 때,<br>나에게 맞는 대화 상대와 시작하는 마음 정리', body: '' },
+      svcConcept: [
+        { type: 'text', title: '상담이 부담스러울 때,<br>나에게 맞는 대화 상대와 시작하는 마음 정리', body: '' },
         { type: 'cards', layout: 'stack', items: [
           { title: "01 포지셔닝 — 전문 상담이 아닌 '마음 정리 대화'", body: '전문적인 진단이나 해결책을 제공하는 상담 서비스가 아닌, 부담 없이 자신의 생각과 감정을 이야기할 수 있는 대화 경험을 제공합니다.' },
           { title: '02 핵심 경험 — 질문 3개로 나에게 맞는 대화 상대 추천', body: '세 가지 질문으로 현재 원하는 대화 방식과 사용자 특성을 파악하고, 연구 결과를 참고해 적합한 대화 상대를 추천합니다.' },
           { title: '03 연구 → 서비스 — 연구 결과의 서비스 적용', body: '논문에서 도출한 세 가지 상담가 페르소나를 <strong>온기·고요·선명</strong>이라는 대화 캐릭터로 재구성하고, 각 유형의 말투와 대화 방식을 프롬프트에 반영했습니다.' },
         ] },
         { type: 'figure', src: 'assets/img/teum-characters.png', caption: '세 명의 대화 상대 — 온기(감정중심 공감형) · 고요(해결중심 객관형) · 선명(정보중심 분석형)' },
-        { type: 'text', topic: true, title: '6단계 사용자 흐름과 제작 과정', body: '' },
+      ],
+      svcFlow: [
+        { type: 'text', title: '6단계 사용자 흐름과 제작 과정', body: '' },
         { type: 'figure', src: 'assets/img/teum-flow.jpg', width: '100%', caption: '01 서비스 소개 → 02 닉네임 설정 → 03 추천을 위한 질문 → 04 대화 상대 추천 → 05 대화 나누기 → 06 익명 별점·마무리' },
         { type: 'steps', title: 'How I built it — 1인 제작 과정', items: [
           '기획<br>연구 결과를 서비스 요건과 안전 정책으로 정의',
@@ -650,13 +657,17 @@ const PROJECTS = [
           '개발<br>Claude Code로 구현, 논문 프롬프트를 Gemini API에 적용',
           '출시·운영<br>Vercel 배포, 방문 분석과 익명 별점 수집 구조 마련',
         ] },
-        { type: 'text', topic: true, title: '연구를 실제 사용자 경험으로 옮기며 내린 3가지 결정', body: '' },
+      ],
+      svcDecision: [
+        { type: 'text', title: '연구를 실제 사용자 경험으로 옮기며 내린 3가지 결정', body: '' },
         { type: 'cards', cols: 3, ratio: 'auto', items: [
           { img: 'assets/img/teum-decision-1.png', title: '01 원하는 대화 + 데이터 추천, 함께 제시', body: '원하는 대화를 먼저 묻고, 비슷한 사용자의 만족도 데이터로 고른 상대를 함께 보여줍니다.' },
           { img: 'assets/img/teum-decision-2.png', title: '02 정신건강 서비스의 안전장치', body: '보건복지부 가이드라인 기준으로 AI 고지, 위기 시 상담전화 우선 안내, 진단 금지' },
           { img: 'assets/img/teum-decision-3.png', title: '03 개인정보 대신 검증 데이터만', body: '대화는 저장하지 않고, 익명 별점과 연령대만 모아 연구 결과를 다시 확인합니다.' },
         ] },
-        { type: 'text', label: 'Learnings | 회고', body: '무료 API를 직접 연동하는 과정에서 설정 오류로 대화가 중단되고, 호출 한도로 대화가 끊기는 문제를 경험했습니다. 이를 통해 서비스 구현 시 기능과 사용자 경험뿐 아니라 API 사용량, 비용, 안정성 등 운영 환경까지 함께 고려해야 한다는 점을 배웠습니다.<br><strong>→ 이후에는 기술적 제약과 운영 조건을 초기 기획 단계부터 고려해 현실적인 서비스 구조를 설계하고자 합니다.</strong>' },
+      ],
+      svcLearn: [
+        { type: 'text', body: '무료 API를 직접 연동하는 과정에서 설정 오류로 대화가 중단되고, 호출 한도로 대화가 끊기는 문제를 경험했습니다. 이를 통해 서비스 구현 시 기능과 사용자 경험뿐 아니라 API 사용량, 비용, 안정성 등 운영 환경까지 함께 고려해야 한다는 점을 배웠습니다.<br><strong>→ 이후에는 기술적 제약과 운영 조건을 초기 기획 단계부터 고려해 현실적인 서비스 구조를 설계하고자 합니다.</strong>' },
       ],
     },
   },
@@ -985,5 +996,9 @@ const SECTION_ORDER = [
   { key: 'research', no: '03', label: '리서치', en: 'Research' },
   { key: 'design', no: '04', label: '화면설계', en: 'Design' },
   { key: 'result', no: '05', label: '결과', en: 'Result' },
-  { key: 'service', no: '06', label: '서비스', en: 'Service' },
+  // 틈(ai-persona) 서비스 파트 전용 섹션
+  { key: 'svcConcept', no: '', label: '서비스 개요', en: 'Concept' },
+  { key: 'svcFlow', no: '', label: '사용자 흐름', en: 'Flow & Process' },
+  { key: 'svcDecision', no: '', label: '주요 결정', en: 'Key Decisions' },
+  { key: 'svcLearn', no: '', label: '회고', en: 'Learnings' },
 ];
