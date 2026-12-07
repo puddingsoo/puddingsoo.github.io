@@ -59,6 +59,8 @@ function workCard(it) {
 
 function renderWork() {
   if (!$('workGroups')) return;
+  // 스크롤하면 위에 붙어 있는 구역 탭
+  $('workTabs').innerHTML = WORK.map((g) => `<a href="#${g.id}">${g.tab || g.title}</a>`).join('');
   $('workGroups').innerHTML = WORK.map((g, i) => `
     <section class="work-group" id="${g.id}">
       <div class="pgroup-head reveal">
@@ -68,8 +70,22 @@ function renderWork() {
           ${g.sub ? `<p>${g.sub}</p>` : ''}
         </div>
       </div>
-      <div class="index-grid">${g.items.map(workCard).join('')}</div>
+      <div class="index-grid${g.items.length === 1 ? ' is-single' : ''}">${g.items.map(workCard).join('')}</div>
     </section>`).join('');
+
+  // Home 카드처럼 work.html#solpay 로 들어오면, 그린 뒤 해당 구역으로 이동
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  const tabs = [...$('workTabs').querySelectorAll('a')];
+  initScrollSpy(tabs, 180);
+  // 모바일에서 탭이 가로로 넘칠 때, 지금 탭이 보이도록 옆으로 밀어줘요
+  window.addEventListener('scroll', () => {
+    const a = $('workTabs').querySelector('a.active');
+    if (a) $('workTabs').scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+  }, { passive: true });
 }
 
 /* About ---------------------------------------------------------------- */

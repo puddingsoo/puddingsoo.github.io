@@ -113,8 +113,10 @@ function initScrollSpy(links, offset = 120) {
     const y = window.scrollY + offset;
     let current = null;
     items.forEach((x) => {
-      if (x.el.offsetTop <= y) current = x;
+      if (x.el.getBoundingClientRect().top + window.scrollY <= y) current = x;
     });
+    // 맨 아래까지 내리면 마지막 구역을 표시 (마지막 구역이 짧을 때)
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = items[items.length - 1];
     items.forEach((x) => x.a.classList.toggle('active', x === current));
   };
   update();

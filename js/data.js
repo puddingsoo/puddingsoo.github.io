@@ -924,12 +924,13 @@ const HOME = {
   ],
 };
 
-/* Work 페이지 구성 — 묶음별 프로젝트 카드
+/* Work 페이지 구성 — 구역(탭)별 프로젝트 카드. tab: 위에 붙는 탭 이름, 카드가 하나인 구역은 가로로 넓은 카드
  * 카드 이미지: img가 있으면 그 이미지, mock이 있으면 기기 목업, 없으면 프로젝트 thumb
  * 카드 배경색: color가 없으면 프로젝트의 coverBg */
 const WORK = [
   {
     id: 'solpay',
+    tab: '신한 SOL페이',
     title: '신한 SOL페이 UX/UI 고도화 & 신규 서비스 기획',
     sub: '2025.01 – 현재 · 기획 PA · 단위 서비스 Lead Planner',
     items: [
@@ -941,13 +942,39 @@ const WORK = [
     ],
   },
   {
-    id: 'more',
-    title: '주요 프로젝트',
+    id: 'teum',
+    tab: "틈",
+    title: "AI 상담 서비스 '틈'",
+    sub: '2026.11 · 사이드 프로젝트 · 리서치 · 기획 · 개발 · 배포 (1인)',
     items: [
-      { id: 'ai-persona', category: '2026.11 · 사이드 프로젝트', img: 'assets/img/work-teum.jpg', desc: 'KCI·SCOPUS 논문 기반 AI 상담가 페르소나 도출·검증부터 실제 서비스 기획·개발·배포까지', tags: ['UX리서치', '프롬프트설계', '서비스기획·개발'] },
-      { id: 'emart24', category: '2022.08 – 2023.05', img: 'assets/img/work-emart.jpg', desc: '운영 데이터 정립 및 5단계 CS 대응 프로세스 체계화', tags: ['운영프로세스', '이슈대응', 'QA검수', '문서화'] },
-      { id: 'lge', category: '2023.06 – 2024.12', desc: '자사 이커머스 콘텐츠 및 주요 오픈마켓 기획전 제작·운영', tags: ['이커머스', '기획전운영', '오픈마켓'] },
-      { id: 'bellygom', category: '2022.05 – 2022.08', desc: 'PFP NFT 상위 기획 및 브랜드 민팅 사이트 구조 설계', tags: ['상위기획', '유틸리티설계', '웹사이트구축'] },
+      { id: 'ai-persona', category: 'Paper → Web Service', img: 'assets/img/work-teum.jpg', desc: 'KCI·SCOPUS 논문 기반 AI 상담가 페르소나 도출·검증부터 실제 서비스 기획·개발·배포까지', tags: ['UX리서치', '프롬프트설계', '서비스기획·개발'] },
+    ],
+  },
+  {
+    id: 'emart24',
+    tab: '이마트24',
+    title: '이마트24 APP/WEB',
+    sub: '2022.08 – 2023.05 · 기획 PA',
+    items: [
+      { id: 'emart24', category: 'App · Web', img: 'assets/img/work-emart.jpg', desc: '운영 데이터 정립 및 5단계 CS 대응 프로세스 체계화', tags: ['운영프로세스', '이슈대응', 'QA검수', '문서화'] },
+    ],
+  },
+  {
+    id: 'lge',
+    tab: 'LG전자',
+    title: 'LG전자 WEB/오픈마켓 기획전',
+    sub: '2023.06 – 2024.12 · 기획 PA',
+    items: [
+      { id: 'lge', category: 'Web · 오픈마켓', desc: '자사 이커머스 콘텐츠 및 주요 오픈마켓 기획전 제작·운영', tags: ['이커머스', '기획전운영', '오픈마켓'] },
+    ],
+  },
+  {
+    id: 'bellygom',
+    tab: '벨리곰',
+    title: '벨리곰 NFT 프로젝트',
+    sub: '2022.05 – 2022.08 · 기획 PA',
+    items: [
+      { id: 'bellygom', category: 'NFT · 웹사이트 기획', desc: 'PFP NFT 상위 기획 및 브랜드 민팅 사이트 구조 설계', tags: ['상위기획', '유틸리티설계', '웹사이트구축'] },
     ],
   },
 ];

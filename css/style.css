@@ -681,3 +681,30 @@ a.more-inner:hover strong { color: var(--blue); }
   .cs-split-visual .screen { max-height: 420px; }
   .cs-split + .wrap .cs-meta { margin-top: 40px; border-top: 1px solid var(--text); }
 }
+
+/* Work: 스크롤하면 위에 붙는 구역 탭 */
+html:has(.work-tabs-bar) { scroll-padding-top: calc(var(--nav-h) + 76px); }
+.work-tabs-bar { position: sticky; top: var(--nav-h); z-index: 40; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-bottom: 64px; }
+.work-tabs { display: flex; gap: 8px; padding: 12px 0; overflow-x: auto; scrollbar-width: none; }
+.work-tabs::-webkit-scrollbar { display: none; }
+.work-tabs a { flex: none; height: 38px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--text-3); background: var(--bg-soft); transition: background .15s, color .15s; }
+.work-tabs a:hover { color: var(--text); }
+.work-tabs a.active { background: var(--ink); color: #fff; }
+.page-head + .work-tabs-bar { margin-top: 0; }
+
+/* 카드가 하나인 구역: 왼쪽 이미지 + 오른쪽 글로 넓게 */
+.index-grid.is-single { grid-template-columns: 1fr; }
+.is-single .index-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.page-body .is-single .index-media { aspect-ratio: auto; min-height: 340px; }
+.is-single .index-body { padding: 40px; justify-content: center; }
+.is-single .index-card h3 { font-size: 26px; }
+.is-single .index-card p { font-size: 16px; }
+.is-single .index-card .card-tags { margin-top: 0; padding-top: 24px; }
+@media (max-width: 760px) {
+  .work-tabs-bar { margin-bottom: 40px; }
+  .work-tabs a { height: 34px; padding: 0 14px; font-size: 14px; }
+  .is-single .index-card { grid-template-columns: 1fr; }
+  .page-body .is-single .index-media { aspect-ratio: 16 / 10; min-height: 0; }
+  .is-single .index-body { padding: 26px 28px 28px; }
+  .is-single .index-card h3 { font-size: 22px; }
+}
