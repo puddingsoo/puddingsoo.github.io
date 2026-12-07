@@ -16,14 +16,25 @@ function renderBlock(b) {
 
     case 'cards':
       return `<div class="blk blk-cards${b.layout ? ` is-${b.layout}` : ''}${b.cols ? ` is-cols${b.cols}` : ''}${b.group ? ' is-grouped' : ''}"${b.imgWidth ? ` style="--card-img-w:${b.imgWidth}"` : ''}>${b.group ? `<p class="group-title">${b.group}</p>` : ''}${b.items.map((c) => `
-        <div class="c">
+        <div class="c${c.badge ? ' has-badge' : ''}">
+          ${c.badge ? `<span class="c-badge">${c.badge.img ? `<img src="${c.badge.img}" alt="" loading="lazy">` : ''}<em>${c.badge.text}</em></span>` : ''}
           ${c.img ? `<img class="c-img" src="${c.img}" alt="${String(c.title).replace(/<[^>]+>/g, ' ')}" loading="lazy"${b.ratio || c.pos || b.fit ? ` style="${b.ratio ? `aspect-ratio:${c.ratio || b.ratio};max-height:none;` : ''}${c.pos ? `object-position:${c.pos};` : ''}${b.fit ? `object-fit:${b.fit};` : ''}${b.bg ? `background:${b.bg};` : ''}"` : ''}>` : ''}
           <div class="c-text">
             <b>${c.title}</b>
             ${c.body ? `<span>${c.body}</span>` : ''}
             ${c.points ? `<ul class="c-points">${c.points.map((pt) => Array.isArray(pt) ? `<li><strong>${pt[0]}</strong>${pt[1]}</li>` : `<li class="dot">${pt}</li>`).join('')}</ul>` : ''}
+            ${c.link ? `<a class="bridge-go is-small" href="${c.link.href}">${c.link.label} ${ICON.arrow}</a>` : ''}
           </div>
         </div>`).join('')}</div>`;
+
+    case 'bridge':
+      // 연구 → 서비스 '틈' 연결 박스 (링크를 누르면 ② 서비스 틈 탭의 해당 구역으로 이동)
+      return `<div class="blk blk-bridge">
+        ${b.label ? `<span class="bridge-label">${b.label}</span>` : ''}
+        ${b.title ? `<h3>${b.title}</h3>` : ''}
+        ${b.body ? `<p>${b.body}</p>` : ''}
+        ${b.link ? `<a class="bridge-go" href="${b.link.href}"${b.link.slide ? ` data-slide="${b.link.slide}"` : ''}>${b.link.label} ${ICON.arrow}</a>` : ''}
+      </div>`;
 
     case 'compare':
       return `<div class="blk blk-compare"><table>
@@ -221,6 +232,25 @@ function renderCase(p) {
     window.dispatchEvent(new Event('scroll'));
   };
   document.querySelectorAll('.cs-part-btn').forEach((b) => b.addEventListener('click', () => showPart(b.dataset.part, true)));
+
+  // 본문 안 링크(#svcFlow 등)가 닫힌 탭에 있으면 그 탭을 먼저 열고 이동해요
+  document.querySelectorAll('.cs-part a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    const part = target.closest('.cs-part');
+    if (part && part.hidden) showPart(part.dataset.part, false);
+    history.replaceState(null, '', a.getAttribute('href'));
+    target.scrollIntoView({ behavior: 'smooth' });
+    // data-slide가 있으면 그 구역 슬라이드를 해당 화면으로 넘겨 둬요
+    const track = a.dataset.slide && target.querySelector('.car-track');
+    if (track) {
+      const slide = track.children[Number(a.dataset.slide) - 1];
+      const per = matchMedia('(max-width: 760px)').matches ? 1 : 2;
+      const first = track.children[Math.floor((Number(a.dataset.slide) - 1) / per) * per];
+      if (slide && first) track.scrollTo({ left: first.offsetLeft - track.children[0].offsetLeft });
+    }
+  }));
 
   // 해시(#research 등)로 들어온 경우 렌더 후 해당 섹션으로 이동 (다른 부분에 있으면 그 부분을 먼저 열어요)
   if (location.hash) {
