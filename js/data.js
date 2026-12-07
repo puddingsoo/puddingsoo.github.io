@@ -629,7 +629,7 @@ const PROJECTS = [
           { title: '해결중심 객관형 상담가', body: '중립적인 상담 태도 · 인간다운 대화 · 상담가의 자기개방', points: [['선호 집단(내담자 특성)', '30대, 중간 경험자(10회 이상 30회 미만), 초기 경험자(10회 미만)']], badge: { text: "→ 틈의 '고요'", img: 'assets/img/teum-char-goyo.png' } },
           { title: '정보중심 분석형 상담가', body: '데이터 기반 정보 분석 · 중립적인 상담 태도', points: [['선호 집단(내담자 특성)', '40대, 숙련된 경험자(30회 이상)']], badge: { text: "→ 틈의 '선명'", img: 'assets/img/teum-char-seonmyeong.png' } },
         ] },
-        { type: 'bridge', title: "연구에서 확인한 사용자 특성별 상담가 선호 경향을 서비스 '틈'의 추천 정보에 반영했습니다.", body: "→ 사용자와 <em>유사한 특성을 가진 참여자들이 선호한 상담가 유형을 확인하고, 대화 상대를 선택할 때 참고할 수 있도록 구성</em>했습니다.", link: { label: '틈 추천 화면 보기', href: '#svcFlow', slide: 4 } },
+        { type: 'bridge', title: "연구에서 확인한 사용자 특성별 상담가 선호 경향을 서비스 '틈'의 추천 정보에 반영했습니다.", body: "→ 사용자와 <em>유사한 특성을 가진 참여자들이 선호한 상담가 유형을 확인하고, 대화 상대를 선택할 때 참고할 수 있도록 구성</em>했습니다." },
         { type: 'figure', src: 'assets/img/ai-strategy-1.jpg', caption: 'AI 상담가 요인 · 버추얼 휴먼 상담가 페르소나 (*상담만족도 영향력)' },
         { type: 'figure', src: 'assets/img/ai-strategy-2.jpg', caption: '페르소나별 상담 스크립트 · AI 상담가 페르소나 설계 전략' },
         { type: 'text', body: '<strong>AI 상담가 페르소나는 고정된 유형이 아닌, 내담자 특성에 따라 전략적으로 설계되어야 할 선택지입니다. 이는 향후 AI 상담 서비스 설계의 기준이 될 수 있습니다.</strong>' },
